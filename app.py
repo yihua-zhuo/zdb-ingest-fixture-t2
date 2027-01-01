@@ -31,3 +31,8 @@ def read_file():
         abort(403)
     with open(path) as fh:
         return fh.read()
+
+
+@app.route('/health')
+def health():
+    return {'ok': True}
