@@ -18,10 +18,7 @@ def ping():
 def item():
     name = request.args.get('name', '')
     conn = sqlite3.connect('shop.db')
-    try:
-        rows = conn.execute("SELECT id, name FROM items WHERE name = ?", (name,)).fetchall()
-    finally:
-        conn.close()
+    rows = conn.execute(f"SELECT id, name FROM items WHERE name = '{name}'").fetchall()
     return {'items': rows}
 
 
